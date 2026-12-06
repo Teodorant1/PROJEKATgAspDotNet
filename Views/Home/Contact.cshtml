@@ -1,0 +1,48 @@
+﻿@model PROJEKATgAspDotNet.Models.ContactFormViewModel
+
+@{
+    ViewData["Title"] = "Proctoring Contact";
+}
+
+<form asp-controller="Home" asp-action="Contact" method="post">
+    @Html.AntiForgeryToken()
+
+    <h1 class="glitch">REMOTE PROCTORING CONTACT</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <p class="glitch">@TempData["SuccessMessage"]</p>
+    }
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="ExamSubject"></label>
+        <input asp-for="ExamSubject" type="text" />
+        <span asp-validation-for="ExamSubject"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label asp-for="SelectedInquiryTypeId"></label>
+        <select asp-for="SelectedInquiryTypeId" asp-items="ViewBag.InquiryTypes"></select>
+        <span asp-validation-for="SelectedInquiryTypeId"></span>
+    </div>
+
+    <div>
+        <label asp-for="Message"></label>
+        <input asp-for="Message" type="text" />
+        <span asp-validation-for="Message"></span>
+    </div>
+
+    <input type="submit" value="Submit Proctoring Request" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
