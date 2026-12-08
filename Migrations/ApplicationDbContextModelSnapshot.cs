@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206211418_TwoSeparateModels";
+    public override string LastMigrationId => "20261208223724_AddProctoringNode";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -96,6 +96,35 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         Id = 3,
                         Name = "Other Proctoring Products"
                     });
+            });
+
+        modelBuilder.Entity("PROJEKATgAspDotNet.Models.ProctoringNode", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<string>("NodeName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Region")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.HasKey("Id");
+
+                b.ToTable("ProctoringNodes");
             });
 #pragma warning restore 612, 618
     }

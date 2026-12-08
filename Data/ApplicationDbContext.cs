@@ -12,6 +12,7 @@ namespace PROJEKATgAspDotNet.Data
 
         public DbSet<ProctoringContactRequest> ContactRequests => Set<ProctoringContactRequest>();
         public DbSet<ProctoringInquiryType> InquiryTypes => Set<ProctoringInquiryType>();
+        public DbSet<ProctoringNode> ProctoringNodes => Set<ProctoringNode>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
